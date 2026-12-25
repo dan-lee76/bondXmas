@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101512">
+    <meta
+      name="description"
+      content="A classified Christmas transmission has arrived. Open it to discover your present."
+    >
+    <title>A Christmas transmission</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="./" aria-label="Home">
+          <span class="wordmark-mark" aria-hidden="true">◈</span>
+          <span>THE CHRISTMAS BUREAU</span>
+        </a>
+        <span class="topbar-status"><span class="status-light"></span> SECURE CHANNEL</span>
+      </header>
+
+      <main>
+        <section class="mission" aria-labelledby="mission-title">
+          <div class="mission-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> TOP SECRET <span class="eyebrow-line"></span></p>
+            <h1 id="mission-title">A message<br>for <span id="recipient">Mum &amp; Nan</span><span class="title-period">.</span></h1>
+            <p class="mission-intro">An important Christmas transmission is waiting to be decoded.</p>
+
+            <div class="file-stamp" aria-label="Christmas confidential">
+              <span class="stamp-star" aria-hidden="true">✳</span>
+              <span>CHRISTMAS<br>CONFIDENTIAL</span>
+            </div>
+          </div>
+
+          <div class="mission-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-glow"></div>
+            <svg class="hall-illustration" viewBox="0 0 360 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M58 254h244M72 244h216M91 233h178" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M106 232v-71c0-41 33-74 74-74s74 33 74 74v71" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M122 231v-67c0-32 26-58 58-58s58 26 58 58v67" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M135 231v-60a45 45 0 0 1 90 0v60" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M147 230v-49a33 33 0 0 1 66 0v49M161 229v-37a19 19 0 0 1 38 0v37" stroke="currentColor" stroke-width="1.1"/>
+              <path d="M87 231v-30a10 10 0 0 1 20 0v30M253 231v-30a10 10 0 0 1 20 0v30" stroke="currentColor" stroke-width="1.1"/>
+              <path d="M65 253v-11m230 11v-11M92 242v-9m176 9v-9M116 230h128" stroke="currentColor" stroke-width="1"/>
+              <path d="M177 86v-9m6 9v-9m-9 9 2-8m10 8-2-8" stroke="currentColor" stroke-width="1"/>
+              <circle cx="180" cy="159" r="2" fill="currentColor"/>
+              <path d="M180 104v-8m-38 25-6-6m82 6 6-6" stroke="currentColor" stroke-width="1" opacity=".65"/>
+            </svg>
+            <div class="art-coordinate">51°30'03.8"N<br>00°10'38.0"W</div>
+            <span class="art-label">LONDON · EST. 1871</span>
+            <span class="art-index">51°</span>
+          </div>
+        </section>
+
+        <section class="transmission" aria-labelledby="transmission-title">
+          <div class="transmission-card">
+            <div class="card-topline">
+              <span class="card-icon" aria-hidden="true">✳</span>
+              <span>INCOMING TRANSMISSION</span>
+              <span class="signal" aria-label="Signal secure"><i></i><i></i><i></i></span>
+            </div>
+            <div class="card-content">
+              <div class="card-copy">
+                <p class="card-label">YOUR CHRISTMAS PRESENT</p>
+                <h2 id="transmission-title">One last mission<br>awaits.</h2>
+                <p class="card-description">The details are classified. For your eyes only.</p>
+              </div>
+              <button class="reveal-button" id="reveal-button" type="button" aria-controls="reveal" aria-expanded="false">
+                <span class="button-icon" aria-hidden="true">◈</span>
+                <span>DECRYPT YOUR PRESENT</span>
+                <span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <div class="card-foot">
+              <span>FILE NO. 007-XMAS</span>
+              <span>ENCRYPTION: FESTIVE</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="reveal" id="reveal" aria-labelledby="reveal-title" hidden>
+          <div class="reveal-heading">
+            <p class="eyebrow"><span class="eyebrow-line"></span> MISSION ACCEPTED <span class="eyebrow-line"></span></p>
+            <h2 id="reveal-title">Your next adventure<span class="title-period">.</span></h2>
+            <p class="reveal-deck">This Christmas, you're invited to an unforgettable evening of music, glamour and intrigue.</p>
+          </div>
+
+          <article class="invitation">
+            <div class="invitation-art" aria-hidden="true">
+              <div class="invitation-ring ring-one"></div>
+              <div class="invitation-ring ring-two"></div>
+              <svg class="invitation-hall" viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M41 214h278M55 204h250M76 194h208" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M86 194v-59c0-52 42-94 94-94s94 42 94 94v59" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M104 194v-57a76 76 0 0 1 152 0v57" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M124 193v-50a56 56 0 0 1 112 0v50m-89 0v-44a33 33 0 0 1 66 0v44m-51 0v-29a18 18 0 0 1 36 0v29" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M68 193v-31a9 9 0 0 1 18 0v31m208 0v-31a9 9 0 0 1 18 0v31" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M180 41v-9m-45 21-7-7m97 7 7-7" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="180" cy="136" r="2" fill="currentColor"/>
+              </svg>
+              <span class="invitation-art-caption">SOUTH KENSINGTON · LONDON</span>
+              <span class="invitation-art-number">007</span>
+            </div>
+
+            <div class="invitation-copy">
+              <div class="invitation-overline"><span>THE INVITATION</span><span>ADMIT TWO</span></div>
+              <p class="invitation-for">PREPARED ESPECIALLY FOR</p>
+              <p class="invitation-recipient" id="invitation-recipient">Mum &amp; Nan</p>
+              <div class="invitation-rule"></div>
+              <p class="invitation-kicker">A NIGHT AT</p>
+              <h3>Royal Albert<br>Hall</h3>
+              <div class="event-tag"><span class="event-dot"></span> MUSIC OF JAMES BOND</div>
+              <p class="invitation-note">An evening of iconic music in one of London's most legendary venues. Your mission: sit back, enjoy the show, and let the music take you away.</p>
+              <div class="invitation-signoff">
+                <span>WITH LOVE, THIS CHRISTMAS</span>
+                <span class="signoff-star" aria-hidden="true">✳</span>
+              </div>
+            </div>
+          </article>
+          <p class="closing-line">Mission briefing complete. <span>Now get ready for a night to remember.</span></p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>MADE WITH LOVE &amp; A LITTLE MYSTERY</span>
+        <span>END OF TRANSMISSION <span class="footer-star" aria-hidden="true">✳</span></span>
+      </footer>
+    </div>
+  </body>
+</html>
