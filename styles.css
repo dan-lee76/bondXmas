@@ -30,6 +30,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+body::before {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 34%, rgba(226, 203, 145, .09) 49%, rgba(226, 203, 145, .23) 50%, rgba(226, 203, 145, .09) 51%, transparent 66%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  animation: lens-sweep 1.7s ease-out .15s both;
+}
+
 button,
 a {
   font: inherit;
@@ -92,6 +103,7 @@ a {
 .mission-copy {
   position: relative;
   z-index: 1;
+  animation: copy-arrive .85s cubic-bezier(.2, .75, .2, 1) .18s both;
 }
 
 .eyebrow,
@@ -163,6 +175,7 @@ h1 #recipient {
   letter-spacing: .13em;
   line-height: 1.55;
   transform: rotate(-4deg);
+  animation: stamp-arrive .55s cubic-bezier(.18, .8, .26, 1.4) 1s both;
 }
 
 .stamp-star {
@@ -177,6 +190,7 @@ h1 #recipient {
   margin-top: -1px;
   overflow: hidden;
   color: var(--gold);
+  animation: art-arrive 1s cubic-bezier(.2, .75, .2, 1) .3s both;
 }
 
 .art-glow {
@@ -188,6 +202,7 @@ h1 #recipient {
   border-radius: 50%;
   background: radial-gradient(ellipse, rgba(197, 166, 101, .12), transparent 70%);
   transform: translate(-50%, -50%);
+  animation: glow-pulse 4s ease-in-out 1.4s infinite alternate;
 }
 
 .art-orbit {
@@ -199,12 +214,54 @@ h1 #recipient {
   border: 1px solid rgba(203, 178, 122, .16);
   border-radius: 50%;
   transform: translate(-50%, -50%) rotate(-24deg);
+  animation: orbit-one-spin 28s linear 1.2s infinite;
 }
 
 .orbit-two {
   width: 300px;
   height: 112px;
   transform: translate(-50%, -50%) rotate(18deg);
+  animation: orbit-two-spin 36s linear 1.2s infinite;
+}
+
+.art-scanner {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 172px;
+  height: 172px;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.25);
+  animation: scanner-arrive 1.2s cubic-bezier(.2, .75, .2, 1) .3s both;
+}
+
+.art-scanner::before,
+.art-scanner::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  content: "";
+}
+
+.art-scanner::before {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 10px 3px rgba(226, 203, 145, .35);
+  transform: translate(-50%, -50%);
+}
+
+.art-scanner::after {
+  width: 150px;
+  height: 150px;
+  border: 1px solid transparent;
+  border-top-color: rgba(203, 178, 122, .35);
+  border-right-color: rgba(203, 178, 122, .2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(18deg);
+  animation: scanner-orbit 14s linear 1.5s infinite;
 }
 
 .hall-illustration {
@@ -214,6 +271,7 @@ h1 #recipient {
   margin-top: -12px;
   color: rgba(218, 196, 146, .74);
   filter: drop-shadow(0 0 12px rgba(203, 178, 122, .1));
+  animation: hall-lock-on 1.1s cubic-bezier(.2, .75, .2, 1) .45s both;
 }
 
 .art-coordinate,
@@ -253,6 +311,7 @@ h1 #recipient {
   border: 1px solid rgba(203, 178, 122, .3);
   background: linear-gradient(132deg, rgba(38, 43, 35, .9), rgba(22, 27, 23, .95));
   box-shadow: 0 18px 45px rgba(0, 0, 0, .17);
+  animation: dossier-arrive .8s cubic-bezier(.2, .75, .2, 1) .55s both;
 }
 
 .card-topline,
@@ -288,18 +347,25 @@ h1 #recipient {
   height: 6px;
   background: var(--gold);
   opacity: .65;
+  animation: signal-pulse 1.3s ease-in-out infinite alternate;
 }
 
 .signal i:nth-child(2) {
   height: 9px;
+  animation-delay: .2s;
 }
 
 .signal i:nth-child(3) {
   height: 12px;
+  animation-delay: .4s;
 }
 
 .card-content {
   padding: 25px 19px 21px;
+}
+
+.card-copy {
+  min-width: 0;
 }
 
 .card-label {
@@ -317,15 +383,82 @@ h1 #recipient {
 }
 
 .card-description {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   color: #aeb1a5;
   font-family: var(--serif);
   font-size: 14px;
 }
 
+.decrypt-form {
+  width: 100%;
+  min-width: 0;
+}
+
+.code-label {
+  display: block;
+  color: var(--gold);
+  font-size: 8px;
+  letter-spacing: .15em;
+}
+
+.code-clue {
+  margin: 8px 0 12px;
+  color: #aeb1a5;
+  font-family: var(--serif);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.code-entry {
+  display: flex;
+  gap: 8px;
+}
+
+.code-entry input {
+  width: 82px;
+  min-width: 82px;
+  min-height: 53px;
+  border: 1px solid rgba(203, 178, 122, .55);
+  border-radius: 0;
+  background: rgba(16, 21, 18, .78);
+  color: var(--gold-bright);
+  font-family: var(--mono);
+  font-size: 19px;
+  letter-spacing: .24em;
+  text-align: center;
+}
+
+.code-entry input:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+.code-entry input[aria-invalid="true"] {
+  border-color: #cb856f;
+  box-shadow: inset 0 0 0 1px rgba(203, 104, 76, .2);
+}
+
+.code-feedback {
+  min-height: 14px;
+  margin: 8px 0 0;
+  color: #aeb1a5;
+  font-size: 8px;
+  letter-spacing: .035em;
+}
+
+.code-feedback.is-error {
+  color: #d99883;
+}
+
+.code-feedback.is-success {
+  color: var(--gold-bright);
+}
+
 .reveal-button {
   display: flex;
+  flex: 1;
   width: 100%;
+  min-width: 0;
   min-height: 53px;
   align-items: center;
   justify-content: center;
@@ -349,6 +482,10 @@ h1 #recipient {
 .wordmark:focus-visible {
   outline: 2px solid var(--gold-bright);
   outline-offset: 4px;
+}
+
+.reveal-button:disabled {
+  cursor: default;
 }
 
 .button-icon {
@@ -593,6 +730,137 @@ h1 #recipient {
   }
 }
 
+@keyframes lens-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-105%);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(105%);
+  }
+}
+
+@keyframes copy-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes art-arrive {
+  from {
+    opacity: 0;
+    transform: scale(.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes stamp-arrive {
+  from {
+    opacity: 0;
+    transform: rotate(-11deg) scale(1.35);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-4deg) scale(1);
+  }
+}
+
+@keyframes dossier-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scanner-arrive {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+  70% {
+    opacity: .8;
+    transform: translate(-50%, -50%) scale(.97);
+  }
+  to {
+    opacity: .7;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes scanner-orbit {
+  from {
+    transform: translate(-50%, -50%) rotate(18deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(378deg);
+  }
+}
+
+@keyframes hall-lock-on {
+  from {
+    opacity: 0;
+    transform: translateY(9px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes glow-pulse {
+  from {
+    opacity: .55;
+    transform: translate(-50%, -50%) scale(.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.13);
+  }
+}
+
+@keyframes orbit-one-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(-24deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(336deg);
+  }
+}
+
+@keyframes orbit-two-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(18deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(378deg);
+  }
+}
+
+@keyframes signal-pulse {
+  from {
+    opacity: .35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (min-width: 700px) {
   .page-shell {
     width: min(100% - 72px, 1060px);
@@ -645,18 +913,26 @@ h1 #recipient {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 28px;
+    gap: 34px;
     padding: 27px 25px;
+  }
+
+  .card-copy {
+    flex: 1;
   }
 
   .card-description {
     margin-bottom: 0;
   }
 
-  .reveal-button {
-    width: auto;
-    min-width: 246px;
-    padding: 0 17px;
+  .decrypt-form {
+    flex: 0 1 335px;
+  }
+
+  .code-entry .reveal-button {
+    width: 100%;
+    min-width: 0;
+    padding: 0 12px;
   }
 
   .card-foot {

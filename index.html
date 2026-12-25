@@ -39,6 +39,7 @@
           <div class="mission-art" aria-hidden="true">
             <div class="art-orbit orbit-one"></div>
             <div class="art-orbit orbit-two"></div>
+            <div class="art-scanner"></div>
             <div class="art-glow"></div>
             <svg class="hall-illustration" viewBox="0 0 360 310" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M58 254h244M72 244h216M91 233h178" stroke="currentColor" stroke-width="1.2"/>
@@ -71,11 +72,32 @@
                 <h2 id="transmission-title">One last mission<br>awaits.</h2>
                 <p class="card-description">The details are classified. For your eyes only.</p>
               </div>
-              <button class="reveal-button" id="reveal-button" type="button" aria-controls="reveal" aria-expanded="false">
-                <span class="button-icon" aria-hidden="true">◈</span>
-                <span>DECRYPT YOUR PRESENT</span>
-                <span class="button-arrow" aria-hidden="true">↗</span>
-              </button>
+              <form class="decrypt-form" id="decrypt-form">
+                <label class="code-label" for="access-code">ENTER THE THREE-DIGIT ACCESS CODE</label>
+                <p class="code-clue" id="access-clue">
+                  Clue: triangle sides · points on a Christmas star · wheels on a getaway car
+                </p>
+                <div class="code-entry">
+                  <input
+                    id="access-code"
+                    name="access-code"
+                    type="text"
+                    inputmode="numeric"
+                    pattern="[0-9]{3}"
+                    maxlength="3"
+                    autocomplete="off"
+                    aria-describedby="access-clue code-feedback"
+                    aria-label="Three-digit access code"
+                    required
+                  >
+                  <button class="reveal-button" id="reveal-button" type="submit" aria-controls="reveal" aria-expanded="false">
+                    <span class="button-icon" aria-hidden="true">◈</span>
+                    <span>DECRYPT</span>
+                    <span class="button-arrow" aria-hidden="true">↗</span>
+                  </button>
+                </div>
+                <p class="code-feedback" id="code-feedback" aria-live="polite" aria-atomic="true"></p>
+              </form>
             </div>
             <div class="card-foot">
               <span>FILE NO. 007-XMAS</span>
