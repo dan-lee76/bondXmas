@@ -12,9 +12,13 @@ https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/?name=Mum%20%26%20Nan
 
 The page uses `Mum & Nan` when no name is supplied. URL-encode spaces and special characters in the value.
 
+## Event details
+
+The invitation is for Tuesday, 2 November 2027 at 19:00 London time. The downloadable calendar event uses an estimated 21:00 end time (two hours after the start).
+
 ## Publish with GitHub Pages
 
-In the repository settings, open **Pages → Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then save. GitHub Pages will publish the site from the repository root.
+In the repository settings, open **Pages → Build and deployment**, choose **Deploy from a branch**, select `copilot/christmas-gift-reveal` and `/(root)`, then save. GitHub Pages will publish the site from the repository root.
 
 For local preview, serve this directory with any static file server, for example:
 

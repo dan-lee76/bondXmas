@@ -138,6 +138,13 @@
               <p class="invitation-kicker">A NIGHT AT</p>
               <h3>Royal Albert<br>Hall</h3>
               <div class="event-tag"><span class="event-dot"></span> MUSIC OF JAMES BOND</div>
+              <div class="event-schedule">
+                <span class="schedule-mark" aria-hidden="true">✳</span>
+                <div>
+                  <p class="event-date">Tuesday, 2 November 2027</p>
+                  <p class="event-time">19:00 · London time</p>
+                </div>
+              </div>
               <p class="invitation-note">An evening of iconic music in one of London's most legendary venues. Your mission: sit back, enjoy the show, and let the music take you away.</p>
               <div class="invitation-signoff">
                 <span>WITH LOVE, THIS CHRISTMAS</span>
@@ -145,6 +152,18 @@
               </div>
             </div>
           </article>
+          <div class="calendar-actions">
+            <button class="calendar-button" id="calendar-button" type="button">
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <rect x="2.5" y="4.5" width="15" height="13" rx="1" stroke="currentColor"/>
+                <path d="M6 2.5v4M14 2.5v4M2.5 8h15M6.5 11h2m3 0h2m-7 3h2" stroke="currentColor"/>
+              </svg>
+              <span>ADD TO CALENDAR</span>
+              <span class="calendar-arrow" aria-hidden="true">↗</span>
+            </button>
+            <p class="calendar-note">Calendar hold is 19:00–21:00; end time is an estimate.</p>
+            <p class="calendar-status" id="calendar-status" aria-live="polite" aria-atomic="true"></p>
+          </div>
           <p class="closing-line">Mission briefing complete. <span>Now get ready for a night to remember.</span></p>
         </section>
       </main>

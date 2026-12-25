@@ -659,6 +659,36 @@ h1 #recipient {
   letter-spacing: .11em;
 }
 
+.event-schedule {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 17px;
+}
+
+.schedule-mark {
+  color: #a68d57;
+  font-size: 15px;
+}
+
+.event-date,
+.event-time {
+  margin: 0;
+}
+
+.event-date {
+  color: #36382e;
+  font-size: 10px;
+  letter-spacing: .02em;
+}
+
+.event-time {
+  margin-top: 4px;
+  color: #777564;
+  font-size: 8px;
+  letter-spacing: .08em;
+}
+
 .event-dot {
   width: 5px;
   height: 5px;
@@ -673,6 +703,64 @@ h1 #recipient {
   font-family: var(--serif);
   font-size: 13px;
   line-height: 1.65;
+}
+
+.calendar-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 18px auto 0;
+}
+
+.calendar-button {
+  display: flex;
+  width: min(100%, 310px);
+  min-height: 52px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 15px;
+  border: 1px solid rgba(203, 178, 122, .65);
+  background: rgba(23, 29, 25, .75);
+  color: var(--gold-bright);
+  cursor: pointer;
+  font-size: 9px;
+  letter-spacing: .13em;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.calendar-button:hover {
+  background: var(--gold);
+  color: #1b1b16;
+  transform: translateY(-2px);
+}
+
+.calendar-button:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 4px;
+}
+
+.calendar-button svg {
+  width: 17px;
+  height: 17px;
+}
+
+.calendar-arrow {
+  margin-left: auto;
+  font-size: 14px;
+}
+
+.calendar-note,
+.calendar-status {
+  margin: 9px 0 0;
+  color: #aeb1a5;
+  font-size: 8px;
+  letter-spacing: .035em;
+  text-align: center;
+}
+
+.calendar-status {
+  min-height: 12px;
+  color: var(--gold-bright);
 }
 
 .invitation-signoff {
